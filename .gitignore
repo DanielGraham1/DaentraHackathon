@@ -1,0 +1,7 @@
+# Raw data stays out of the repo (patient-level, large, or licensed elsewhere)
+data/
+*.parquet
+out/
+__pycache__/
+.streamlit/secrets.toml
+.env

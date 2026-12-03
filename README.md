@@ -1,2 +1,46 @@
-# DaentraHackathon
-BYU Daentra Hackathon
+# ShowUp: no-show prediction and incentives for rural clinics
+
+Daentra Hackathon 2026 submission.
+
+ShowUp predicts which appointments are likely to be missed and recommends the cheapest way to recover each visit: a reminder call, a gas card sized to the patient's real trip, or a ride, within each clinic's budget and compliance rules.
+
+**The idea:** internal records (EMR) tell you *who* is likely to miss. Outside data (holidays, weather, gas prices, local events) tells you *when*. Each clinic starts from a shared base model and keeps only the outside signals its own data supports.
+
+## What's in this repo
+
+| Folder | What it is |
+|---|---|
+| `showup/` | The engine: model assumptions with sources (`priors.py`), clinic locations (`geo.py`), synthetic clinic generator (`synth.py`), prediction model (`model.py`), incentive pricing (`pricing.py`) |
+| `run_demo.py` | End to end: synthetic Colorado clinic → train → test on unseen months → 3-month incentive pilot with randomized holdout |
+| `analysis/` | Research scripts for the three real datasets |
+| `results/` | Aggregated results only (no patient-level data) |
+
+Run it:
+```
+pip install -r requirements.txt
+python run_demo.py
+```
+
+## Data (labeled as the rubric requires)
+
+| Dataset | Label | Size | Used for |
+|---|---|---|---|
+| [NHS England, Appointments in General Practice](https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice), May 2024 – Oct 2026 | Observed | 890M appointments, 106 areas | Effects of holidays, heat, frost and match days; tested on 2026 data the model never saw |
+| Children's Hospital Los Angeles specialty clinics (Brahma & Dosher 2025, Mendeley Data, [doi:10.17632/mcwpryrs4k.1](https://doi.org/10.17632/mcwpryrs4k.1), CC BY 4.0) | Observed | 10.5K visits | US check: lead time, patient history, holiday/weather/sports tests |
+| [Brazil medical appointment no-shows](https://www.kaggle.com/datasets/joniarroba/noshowappointments) (Vitória, 2016) | Observed | 110K appointments | Patient-level model, rain effect, fairness check |
+| Open-Meteo historical weather | Observed | daily | Weather joins for all three |
+| Valley Regional Clinic (San Luis Valley, CO) | **Synthetic** | 22.5K visits | Product demo; town locations real (approximate) |
+
+The raw CHLA file is not included because it contains record numbers and exact dates. Download it from the source above.
+
+## Key results so far
+
+- **Booking lead time** predicts no-shows in all three countries (CHLA: 0.8% same-day → 16% at 61–90 days).
+- **Patient history** is the strongest signal. CHLA AUC rises from 0.61 (lead time only) to 0.69 (with history built from earlier visits only).
+- **Leakage caught:** CHLA's lifetime-total columns give a fake AUC of 0.99.
+- **Outside signals help on specific days:** NHS 2026 forecast error falls 18% after long weekends, 14% the morning after England matches and 13.5% on unusually hot days.
+- **Not every signal travels:** in Los Angeles, weather and holidays showed no effect, and adding weather made the model worse. Signals must be validated per clinic.
+- **Synthetic demo:** AUC 0.63 baseline → 0.71 full model. The model recovers planted effects across 20 synthetic clinics. A 3-month single-clinic pilot cannot measure incentive impact on its own, which is why the product pools clinics.
+
+## Compliance defaults
+Medicare/Medicaid patients: rides or calls only (no cash-equivalents). $15 per item / $75 per year caps. Rides within 75 miles (rural local-transport safe harbor). No individual tracking or purchase data. Race and ethnicity are not model inputs.

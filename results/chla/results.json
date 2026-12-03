@@ -1,0 +1,26 @@
+{
+ "lead_time_only": {
+  "auc": 0.611,
+  "brier": 0.087,
+  "top10_rate": 0.116,
+  "top10_capture": 0.119
+ },
+ "appointment+patient": {
+  "auc": 0.622,
+  "brier": 0.0869,
+  "top10_rate": 0.14,
+  "top10_capture": 0.144
+ },
+ "+ proper history (earlier visits only)": {
+  "auc": 0.689,
+  "brier": 0.0847,
+  "top10_rate": 0.232,
+  "top10_capture": 0.238
+ },
+ "LEAKY: lifetime totals as given": {
+  "auc": 0.991,
+  "brier": 0.0228,
+  "top10_rate": 0.811,
+  "top10_capture": 0.831
+ }
+}

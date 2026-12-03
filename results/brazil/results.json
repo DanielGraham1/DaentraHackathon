@@ -1,0 +1,81 @@
+{
+ "results": {
+  "appointment_and_patient": {
+   "auc": 0.7241,
+   "brier": 0.1381,
+   "top10pct_noshow_rate": 0.369,
+   "top10pct_capture": 0.198
+  },
+  "+ patient_history": {
+   "auc": 0.7322,
+   "brier": 0.1379,
+   "top10pct_noshow_rate": 0.387,
+   "top10pct_capture": 0.208
+  },
+  "+ calendar_signals": {
+   "auc": 0.7322,
+   "brier": 0.1379,
+   "top10pct_noshow_rate": 0.387,
+   "top10pct_capture": 0.208
+  },
+  "lead_time_only_logistic": {
+   "auc": 0.6924,
+   "brier": 0.1445
+  }
+ },
+ "calibration": [
+  {
+   "pred": 0.023,
+   "actual": 0.02,
+   "n": 3916
+  },
+  {
+   "pred": 0.036,
+   "actual": 0.029,
+   "n": 3916
+  },
+  {
+   "pred": 0.054,
+   "actual": 0.033,
+   "n": 3916
+  },
+  {
+   "pred": 0.136,
+   "actual": 0.125,
+   "n": 3913
+  },
+  {
+   "pred": 0.202,
+   "actual": 0.197,
+   "n": 3915
+  },
+  {
+   "pred": 0.242,
+   "actual": 0.222,
+   "n": 3915
+  },
+  {
+   "pred": 0.283,
+   "actual": 0.257,
+   "n": 3915
+  },
+  {
+   "pred": 0.329,
+   "actual": 0.281,
+   "n": 3915
+  },
+  {
+   "pred": 0.384,
+   "actual": 0.313,
+   "n": 3915
+  },
+  {
+   "pred": 0.491,
+   "actual": 0.387,
+   "n": 3916
+  }
+ ],
+ "base_rate": 0.2019,
+ "rows": 110521,
+ "test_rows": 39152
+}

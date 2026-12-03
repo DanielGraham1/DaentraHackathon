@@ -1,0 +1,51 @@
+{
+ "Rainy day (>=1 mm)": {
+  "OR": 1.03,
+  "lo": 0.85,
+  "hi": 1.24,
+  "p": 0.781,
+  "appts": 1399
+ },
+ "Heavy rain (>=10 mm)": {
+  "OR": 1.2,
+  "lo": 0.91,
+  "hi": 1.57,
+  "p": 0.191,
+  "appts": 484
+ },
+ "Rain hours (per hour)": {
+  "OR": 1.0,
+  "lo": 0.99,
+  "hi": 1.02,
+  "p": 0.715,
+  "appts": null
+ },
+ "Rained day before, dry today": {
+  "OR": 1.02,
+  "lo": 0.8,
+  "hi": 1.31,
+  "p": 0.845,
+  "appts": 867
+ },
+ "Unusually hot (>=6C above normal)": {
+  "OR": 1.14,
+  "lo": 0.86,
+  "hi": 1.5,
+  "p": 0.365,
+  "appts": 737
+ },
+ "Very hot (>=35C)": {
+  "OR": 1.22,
+  "lo": 0.88,
+  "hi": 1.69,
+  "p": 0.243,
+  "appts": 503
+ },
+ "Max temp (per C)": {
+  "OR": 1.02,
+  "lo": 1.0,
+  "hi": 1.04,
+  "p": 0.034,
+  "appts": null
+ }
+}

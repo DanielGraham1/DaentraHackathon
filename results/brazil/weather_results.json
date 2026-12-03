@@ -1,0 +1,12 @@
+{
+ "rainy day (>=1mm)": "OR 0.898 [0.786, 1.026] p=0.114",
+ "rainy day (>=1mm) | +trend": "OR 0.975 [0.867, 1.097] p=0.675",
+ "heavy rain (>=5mm)": "OR 0.888 [0.820, 0.962] p=0.004",
+ "heavy rain (>=5mm) | +trend": "OR 0.879 [0.773, 0.999] p=0.048",
+ "rain hours": "OR 0.986 [0.977, 0.996] p=0.006",
+ "rain hours | +trend": "OR 0.989 [0.981, 0.997] p=0.006",
+ "rain previous day (mm)": "OR 0.997 [0.991, 1.003] p=0.370",
+ "rain previous day (mm) | +trend": "OR 1.003 [0.993, 1.013] p=0.542",
+ "max temp (per \u00b0C)": "OR 0.999 [0.981, 1.018] p=0.939",
+ "max temp (per \u00b0C) | +trend": "OR 1.005 [0.989, 1.022] p=0.513"
+}

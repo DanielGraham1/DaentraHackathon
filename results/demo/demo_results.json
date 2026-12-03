@@ -1,0 +1,212 @@
+{
+ "data": "SYNTHETIC clinic, San Luis Valley CO (approx. town locations)",
+ "appointments": 22521,
+ "noshow_rate": 0.106,
+ "model_test": {
+  "baseline: lead time only (logistic)": {
+   "auc": 0.633,
+   "brier": 0.089,
+   "top10_rate": 0.179,
+   "top10_capture": 0.176,
+   "base_rate": 0.101,
+   "calibration": {
+    "pred": [
+     0.047,
+     0.061,
+     0.072,
+     0.084,
+     0.095,
+     0.11,
+     0.125,
+     0.148,
+     0.17,
+     0.198
+    ],
+    "actual": [
+     0.031,
+     0.082,
+     0.082,
+     0.097,
+     0.077,
+     0.084,
+     0.106,
+     0.16,
+     0.148,
+     0.176
+    ]
+   }
+  },
+  "+ patient history": {
+   "auc": 0.694,
+   "brier": 0.0858,
+   "top10_rate": 0.274,
+   "top10_capture": 0.27,
+   "base_rate": 0.101,
+   "calibration": {
+    "pred": [
+     0.019,
+     0.034,
+     0.045,
+     0.056,
+     0.068,
+     0.081,
+     0.098,
+     0.122,
+     0.162,
+     0.283
+    ],
+    "actual": [
+     0.035,
+     0.045,
+     0.046,
+     0.07,
+     0.07,
+     0.074,
+     0.126,
+     0.112,
+     0.157,
+     0.276
+    ]
+   }
+  },
+  "+ distance, trip cost, payer": {
+   "auc": 0.704,
+   "brier": 0.0852,
+   "top10_rate": 0.302,
+   "top10_capture": 0.298,
+   "base_rate": 0.101,
+   "calibration": {
+    "pred": [
+     0.021,
+     0.036,
+     0.046,
+     0.056,
+     0.068,
+     0.081,
+     0.097,
+     0.121,
+     0.158,
+     0.289
+    ],
+    "actual": [
+     0.021,
+     0.038,
+     0.063,
+     0.08,
+     0.07,
+     0.063,
+     0.108,
+     0.133,
+     0.133,
+     0.301
+    ]
+   }
+  },
+  "+ calendar & weather signals": {
+   "auc": 0.707,
+   "brier": 0.0849,
+   "top10_rate": 0.323,
+   "top10_capture": 0.318,
+   "base_rate": 0.101,
+   "calibration": {
+    "pred": [
+     0.021,
+     0.036,
+     0.047,
+     0.057,
+     0.068,
+     0.081,
+     0.098,
+     0.12,
+     0.159,
+     0.29
+    ],
+    "actual": [
+     0.021,
+     0.042,
+     0.049,
+     0.091,
+     0.063,
+     0.067,
+     0.112,
+     0.109,
+     0.136,
+     0.322
+    ]
+   }
+  }
+ },
+ "recovery": {
+  "post_holiday": {
+   "planted": 1.12,
+   "recovered": 0.857,
+   "lo": 0.687,
+   "hi": 1.068
+  },
+  "xmas_period": {
+   "planted": 1.04,
+   "recovered": 1.106,
+   "lo": 0.878,
+   "hi": 1.393
+  },
+  "unusual_heat": {
+   "planted": 1.025,
+   "recovered": 0.801,
+   "lo": 0.637,
+   "hi": 1.006
+  },
+  "snow_day": {
+   "planted": 1.15,
+   "recovered": 1.296,
+   "lo": 1.041,
+   "hi": 1.615
+  },
+  "heavy_rain": {
+   "planted": 0.95,
+   "recovered": 0.709,
+   "lo": 0.486,
+   "hi": 1.035
+  },
+  "trip_cost_per_$": {
+   "planted": 1.03,
+   "recovered": 1.026,
+   "lo": 0.938,
+   "hi": 1.122
+  }
+ },
+ "pilot": {
+  "days": 62,
+  "offers": 707,
+  "holdout": 141,
+  "mix": {
+   "reminder_call": 440,
+   "gas_card": 266,
+   "ride": 1
+  },
+  "offered_noshow": 0.182,
+  "holdout_noshow": 0.156,
+  "spend": 2460.0,
+  "visits_saved_est": -18.7,
+  "visits_saved_90ci": [
+   -56.8,
+   22.5
+  ],
+  "net_true": 1005.0,
+  "net_est": -5543.0,
+  "true_visits_saved": 21
+ },
+ "chla_real": {
+  "baseline: lead time only (logistic)": {
+   "auc": 0.67,
+   "top10_rate": 0.159,
+   "top10_capture": 0.162,
+   "base_rate": 0.097
+  },
+  "+ patient history": {
+   "auc": 0.674,
+   "top10_rate": 0.189,
+   "top10_capture": 0.194,
+   "base_rate": 0.097
+  }
+ }
+}

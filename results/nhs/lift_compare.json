@@ -1,0 +1,35 @@
+{
+ "baseline": {
+  "mae_all": 0.2815,
+  "mae_shock_days": 0.2942,
+  "mae_post_holiday": 0.351,
+  "mae_xmas_period": 0.2608,
+  "mae_storm": 0.2889,
+  "mae_heat_alert": 0.3309,
+  "mae_england_match_day": 0.2653,
+  "mae_england_next_day": 0.3376,
+  "mae_school_holiday": 0.2835
+ },
+ "lgbm_signals": {
+  "mae_all": 0.2747,
+  "mae_shock_days": 0.2809,
+  "mae_post_holiday": 0.2877,
+  "mae_xmas_period": 0.2892,
+  "mae_storm": 0.2785,
+  "mae_heat_alert": 0.3024,
+  "mae_england_match_day": 0.2531,
+  "mae_england_next_day": 0.2908,
+  "mae_school_holiday": 0.2759
+ },
+ "baseline_x_shock_multipliers": {
+  "mae_all": 0.2848,
+  "mae_shock_days": 0.3033,
+  "mae_post_holiday": 0.4485,
+  "mae_xmas_period": 0.3307,
+  "mae_storm": 0.2882,
+  "mae_heat_alert": 0.3089,
+  "mae_england_match_day": 0.2599,
+  "mae_england_next_day": 0.2938,
+  "mae_school_holiday": 0.3003
+ }
+}

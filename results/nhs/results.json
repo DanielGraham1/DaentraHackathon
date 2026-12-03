@@ -1,0 +1,99 @@
+{
+ "effects": {
+  "post_holiday": {
+   "pct": 11.9,
+   "lo": 9.9,
+   "hi": 13.9,
+   "p": 0.0,
+   "days": 12
+  },
+  "xmas_period": {
+   "pct": 4.3,
+   "lo": 1.5,
+   "hi": 7.1,
+   "p": 0.0024,
+   "days": 16
+  },
+  "storm": {
+   "pct": 0.8,
+   "lo": -0.5,
+   "hi": 2.2,
+   "p": 0.2381,
+   "days": 20
+  },
+  "heat_alert": {
+   "pct": 3.0,
+   "lo": 1.5,
+   "hi": 4.5,
+   "p": 0.0001,
+   "days": 39
+  },
+  "england_match_day": {
+   "pct": 1.7,
+   "lo": -0.7,
+   "hi": 4.1,
+   "p": 0.1732,
+   "days": 7
+  },
+  "england_next_day": {
+   "pct": 4.1,
+   "lo": 1.7,
+   "hi": 6.6,
+   "p": 0.0007,
+   "days": 9
+  },
+  "school_holiday": {
+   "pct": 1.7,
+   "lo": 0.8,
+   "hi": 2.5,
+   "p": 0.0001,
+   "days": 157
+  }
+ },
+ "prediction": {
+  "baseline": {
+   "mae_pts": 0.282,
+   "rmse_pts": 0.438,
+   "r2": 0.87,
+   "mae_shock_days_pts": 0.294,
+   "test_rows": 22366,
+   "shock_rows": 8268
+  },
+  "with_signals": {
+   "mae_pts": 0.275,
+   "rmse_pts": 0.43,
+   "r2": 0.875,
+   "mae_shock_days_pts": 0.281,
+   "test_rows": 22366,
+   "shock_rows": 8268
+  }
+ },
+ "naive_lag7_mae_pts": 0.325,
+ "importance": {
+  "lag7": 62.0,
+  "area_code": 19.1,
+  "roll_prior": 14.3,
+  "exp_rate": 1.4,
+  "dow": 0.9,
+  "sd_share": 0.7,
+  "month": 0.7,
+  "f2f_share": 0.4,
+  "post_holiday": 0.3,
+  "xmas_period": 0.0,
+  "storm": 0.0,
+  "heat_alert": 0.0,
+  "england_match_day": 0.0,
+  "england_next_day": 0.0,
+  "school_holiday": 0.0
+ },
+ "outage": {
+  "date": "2024-07-19",
+  "national_rate": 23.6,
+  "area_median": 30.6,
+  "area_min": 2.5,
+  "area_max": 77.3
+ },
+ "overall_rate": 4.48,
+ "rows": 67098,
+ "days": 633
+}

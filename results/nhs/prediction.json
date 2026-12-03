@@ -1,0 +1,23 @@
+{
+ "baseline": {
+  "all": 0.2796,
+  "unusual_heat": 0.3213,
+  "frost": 0.3042,
+  "snow": 0.3044,
+  "heavy_rain": 0.2443
+ },
+ "+calendar": {
+  "all": 0.2734,
+  "unusual_heat": 0.2889,
+  "frost": 0.3113,
+  "snow": 0.3005,
+  "heavy_rain": 0.239
+ },
+ "+calendar+weather": {
+  "all": 0.2715,
+  "unusual_heat": 0.2779,
+  "frost": 0.2876,
+  "snow": 0.3017,
+  "heavy_rain": 0.2414
+ }
+}
