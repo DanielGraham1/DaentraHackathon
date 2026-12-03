@@ -12,7 +12,7 @@ ShowUp predicts which appointments are likely to be missed and recommends the ch
 |---|---|
 | `showup/` | The engine: model assumptions with sources (`priors.py`), clinic locations (`geo.py`), synthetic clinic generator (`synth.py`), prediction model (`model.py`), incentive pricing (`pricing.py`) |
 | `run_demo.py` | End to end: synthetic Colorado clinic → train → test on unseen months → 3-month incentive pilot with randomized holdout |
-| `analysis/` | Research scripts for the three real datasets |
+| `analysis/` | Research scripts for the three real datasets, plus `analysis/models/nn_compare.py` (baseline vs LightGBM vs neural network) |
 | `results/` | Aggregated results only (no patient-level data) |
 
 Run it:

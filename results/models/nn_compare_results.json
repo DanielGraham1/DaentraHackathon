@@ -1,0 +1,92 @@
+{
+ "nhs": {
+  "mae_pp": {
+   "naive: last 4 weeks average": {
+    "all days": 0.2775,
+    "first day after long weekend": 0.4352,
+    "morning after England match": 0.3197,
+    "unusually hot": 0.3437,
+    "frost": 0.3109
+   },
+   "LightGBM, internal only": {
+    "all days": 0.2796,
+    "first day after long weekend": 0.3512,
+    "morning after England match": 0.3331,
+    "unusually hot": 0.3213,
+    "frost": 0.3042
+   },
+   "LightGBM, + external signals": {
+    "all days": 0.2715,
+    "first day after long weekend": 0.2913,
+    "morning after England match": 0.2828,
+    "unusually hot": 0.2779,
+    "frost": 0.2876
+   },
+   "Neural net, internal only": {
+    "all days": 0.294,
+    "first day after long weekend": 0.4227,
+    "morning after England match": 0.3362,
+    "unusually hot": 0.3304,
+    "frost": 0.3231
+   },
+   "Neural net, + external signals": {
+    "all days": 0.2889,
+    "first day after long weekend": 0.289,
+    "morning after England match": 0.295,
+    "unusually hot": 0.2849,
+    "frost": 0.3204
+   },
+   "Average of LightGBM + neural net": {
+    "all days": 0.2748,
+    "first day after long weekend": 0.2765,
+    "morning after England match": 0.2827,
+    "unusually hot": 0.2758,
+    "frost": 0.2986
+   }
+  },
+  "test_days": 211,
+  "areas": 106,
+  "rows_train": 43248,
+  "shock_day_counts": {
+   "first day after long weekend": 424,
+   "morning after England match": 530,
+   "unusually hot": 1922,
+   "frost": 552
+  },
+  "embedding_check": {
+   "nn_same_region": 0.189,
+   "chance": 0.184,
+   "nn_rate_corr": 0.286
+  }
+ },
+ "chla": {
+  "metrics": {
+   "Baseline: lead time only (logistic)": {
+    "auc": 0.67,
+    "brier": 0.0855,
+    "top10_rate": 0.159,
+    "top10_capture": 0.162
+   },
+   "LightGBM": {
+    "auc": 0.682,
+    "brier": 0.0847,
+    "top10_rate": 0.232,
+    "top10_capture": 0.238
+   },
+   "Neural net (clinic embedding)": {
+    "auc": 0.663,
+    "brier": 0.0849,
+    "top10_rate": 0.22,
+    "top10_capture": 0.225
+   },
+   "Average of LightGBM + neural net": {
+    "auc": 0.68,
+    "brier": 0.0844,
+    "top10_rate": 0.232,
+    "top10_capture": 0.238
+   }
+  },
+  "test_visits": 1648,
+  "test_rate": 0.097
+ }
+}
