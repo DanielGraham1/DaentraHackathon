@@ -18,8 +18,22 @@ ShowUp predicts which appointments are likely to be missed and recommends the ch
 Run it:
 ```
 pip install -r requirements.txt
-python run_demo.py
+streamlit run app.py      # the clinic app (6 pages)
+python run_demo.py        # the end-to-end demo in the terminal
 ```
+`analysis/models/nn_compare.py` also needs `torch` (not required for the app).
+
+## The app
+| Page | What it shows |
+|---|---|
+| Appointments | Tomorrow's visits with no-show risk, and any outside signals for that day |
+| Daily offer list | Who gets a reminder call, gas card or ride, at what price, with a randomized holdout |
+| Data connections | Status of each data source (weather, gas prices, holidays, EMR upload, manual lists) with safe fallbacks |
+| Settings | Incentives offered, prices, budget, ride capacity, holdout share; compliance caps enforced |
+| Results | 3-month pilot: offered vs holdout no-show rates and whether the effect is measurable yet |
+| Model performance | Accuracy vs baseline, each outside signal's status for the clinic, calibration and fairness |
+
+Optional: add `EIA_API_KEY` in Streamlit Secrets for live Rocky Mountain gas prices.
 
 ## Data (labeled as the rubric requires)
 
