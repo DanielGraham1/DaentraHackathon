@@ -1,11 +1,11 @@
-"""ShowUp: no-show prediction and incentive planning for rural clinics (Streamlit app).
+"""Kept Health: no-show prediction and incentive planning for rural clinics (Streamlit app).
 Rules: see DECISIONS.md. Demo clinic data is SYNTHETIC and labeled as such on every page."""
 import json, urllib.request, datetime as dt
 import numpy as np, pandas as pd, streamlit as st, holidays
 from sklearn.metrics import roc_auc_score
 from showup import synth, model, pricing, pilot, geo, upload, priors as P
 
-st.set_page_config(page_title='ShowUp', page_icon='🩺', layout='wide')
+st.set_page_config(page_title='Kept Health', page_icon='🩺', layout='wide')
 TEAL = '#0F766E'
 
 # ---------------------------------------------------------------- data + model (cached)
@@ -73,7 +73,7 @@ def gas_price():
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown('### ShowUp')
+    st.markdown('### Kept Health')
     st.selectbox('State', ['Colorado'], disabled=True)
     st.selectbox('Clinic', ['Valley Regional Clinic (demo) · Alamosa 81101'])
     st.session_state.day = st.selectbox('Appointments for', days, index=days.index(st.session_state.day),
