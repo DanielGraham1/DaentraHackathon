@@ -126,15 +126,17 @@ def page_offers():
     c[3].metric('Expected visits saved', f'{o.exp_visits_saved.sum():.1f}')
     c[4].metric('Expected net', f'${o.exp_net.sum():,.0f}')
     names = {'reminder_call': 'Reminder call', 'gas_card': 'Gas card', 'ride': 'Ride'}
+    offer_label = [('Reminder call (free)' if fc else names[o]) for o, fc in zip(pl.offer, pl.free_call)]
     view = pd.DataFrame({'Time': pl.hour.map(lambda h: f'{h:02d}:00'), 'Patient': pl.patient_id.map(lambda i: f'P-{i:05d}'), 'Town': pl.town,
-                         'Miles': pl.miles.round(0).astype(int), 'Insurance': pl.payer, 'Risk': pl.risk, 'Offer': pl.offer.map(names),
+                         'Miles': pl.miles.round(0).astype(int), 'Insurance': pl.payer, 'Risk': pl.risk, 'Offer': offer_label,
                          'Price': pl.price, 'Expected net': pl.exp_net,
                          'Group': pl.group.map({'offer': 'Offer', 'holdout': 'Holdout · no offer'})})
     st.dataframe(view, hide_index=True, use_container_width=True, height=min(520, 38 + 35 * len(view)),
                  column_config={'Risk': st.column_config.ProgressColumn('Risk', format='percent', min_value=0, max_value=0.6),
                                 'Price': st.column_config.NumberColumn(format='$%.2f'), 'Expected net': st.column_config.NumberColumn(format='$%.2f')})
     st.download_button('Download list (CSV)', view.to_csv(index=False), f'offers_{day:%Y-%m-%d}.csv', 'text/csv')
-    st.caption(f"Gas cards are sized to each patient's round trip ({P.MPG:.0f} mpg × local gas price), capped at ${S['max_item']:.0f} per item and "
+    st.caption(f"The first {S['free_calls']} calls each day are free (time staff are already paid for); extra calls count as ${S['call_cost']:.0f} of staff time. "
+               f"Gas cards are sized to each patient's round trip ({P.MPG:.0f} mpg × local gas price), capped at ${S['max_item']:.0f} per item and "
                f"${S['max_year']:.0f} per year. Medicare and Medicaid patients are offered rides or calls only. "
                f"A random {S['holdout'] * 100:.0f}% of chosen patients get no offer, so the real effect can be measured.")
 
@@ -206,7 +208,8 @@ def page_settings():
         call = c[0].toggle('Reminder calls', 'reminder_call' in S['enabled']); gas = c[1].toggle('Gas cards', 'gas_card' in S['enabled'])
         ride = c[2].toggle('Rides', 'ride' in S['enabled'])
         c = st.columns(3)
-        call_cost = c[0].number_input('Staff cost per call ($)', 0.0, 20.0, float(S['call_cost']), 0.5)
+        free_calls = c[0].number_input('Free calls per day (already-paid staff time)', 0, 200, int(S['free_calls']))
+        call_cost = c[0].number_input('Cost per extra call ($)', 0.0, 20.0, float(S['call_cost']), 0.5)
         max_item = c[1].number_input('Max gas card ($, compliance cap 15)', 5.0, 15.0, float(S['max_item']), 1.0)
         rides_per_day = c[2].number_input('Rides available per day', 0, 50, int(S['rides_per_day']))
         c = st.columns(3)
@@ -220,7 +223,7 @@ def page_settings():
         hold = c[2].slider('Holdout share (no offer, for measurement)', 0.05, 0.5, float(S['holdout']), 0.05)
         if st.form_submit_button('Save settings', type='primary'):
             en = tuple(n for n, on in [('reminder_call', call), ('gas_card', gas), ('ride', ride)] if on)
-            S.update(enabled=en, call_cost=call_cost, max_item=max_item, rides_per_day=rides_per_day, ride_base=ride_base,
+            S.update(enabled=en, free_calls=free_calls, call_cost=call_cost, max_item=max_item, rides_per_day=rides_per_day, ride_base=ride_base,
                      ride_cost_per_mile=ride_mile, max_year=max_year, daily_budget=budget, visit_value=value, holdout=hold)
             st.success('Saved. The offer list and results now use these settings.')
     st.subheader('Compliance rules (always on)')
@@ -262,7 +265,7 @@ def page_results():
         st.write(f"Because this clinic is simulated, we know the truth: incentives actually saved **{r['true_saved']} visits**, "
                  f"for a net of **${r['true_net']:,.0f}** after spend. The engine expected {r['expected_saved']:.0f}. "
                  'With real clinics, only the holdout measurement exists, which is why the product pools clinics.')
-        st.write('Offer mix: ' + ', '.join(f'{k.replace("_", " ")}: {v}' for k, v in r['mix'].items()))
+        st.write('Offer mix: ' + ', '.join(f'{k.replace("_", " ")}: {v}' for k, v in r['mix'].items()) + f" (of which {r['free_calls']} free calls)")
 
 def page_model():
     st.title('Model performance')
