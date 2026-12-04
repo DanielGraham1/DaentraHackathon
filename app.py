@@ -5,8 +5,11 @@ import numpy as np, pandas as pd, streamlit as st, holidays
 from sklearn.metrics import roc_auc_score
 from showup import synth, model, pricing, pilot, geo, upload, priors as P
 
-st.set_page_config(page_title='Kept Health', page_icon='🩺', layout='wide')
-TEAL = '#0F766E'
+st.set_page_config(page_title='Kept Health', page_icon='assets/kept_mark.svg', layout='wide')
+st.logo('assets/kept_logo_dark.svg', size='large', icon_image='assets/kept_mark.svg')
+TEAL, SAGE, NAVY, SLATE = '#177B84', '#6F9A80', '#0E2A47', '#8FA3B8'
+st.html('<style>section[data-testid="stSidebar"] img[src^="data:image/svg"]{height:2.9rem !important;max-width:12.75rem !important}'
+        'section[data-testid="stSidebar"] [data-testid="stSidebarHeader"]{height:auto;padding-top:1.5rem;margin-bottom:.5rem}</style>')
 
 # ---------------------------------------------------------------- data + model (cached)
 @st.cache_resource(show_spinner='Building the demo clinic and training the model…')
@@ -73,7 +76,6 @@ def gas_price():
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown('### Kept Health')
     st.selectbox('State', ['Colorado'], disabled=True)
     st.selectbox('Clinic', ['Valley Regional Clinic (demo) · Alamosa 81101'])
     st.session_state.day = st.selectbox('Appointments for', days, index=days.index(st.session_state.day),
@@ -252,7 +254,7 @@ def page_results():
     pl = pl.assign(week=pl.day.dt.to_period('W').dt.start_time)
     wk = pl.groupby(['week', 'group']).outcome.mean().unstack().rename(columns={'offer': 'Offered', 'holdout': 'Holdout'})[['Offered', 'Holdout']]
     st.subheader('No-show rate by week')
-    st.line_chart(wk, color=[TEAL, '#9CA3AF'], y_label='No-show rate')
+    st.line_chart(wk, color=[TEAL, SLATE], y_label='No-show rate')
     if verdict == 'Too early':
         st.warning(f'The measured effect ranges from {lo:.0f} to {hi:.0f} visits, so one clinic over three months cannot tell yet. '
                    'Detecting it reliably takes about 4,400 offers: roughly a year at one clinic, or a few months pooled across 5–6 similar clinics.')
@@ -304,7 +306,7 @@ def page_model():
         c1, c2 = st.columns(2)
         dec = pd.qcut(te.p, 10, labels=False)
         cal = te.groupby(dec).agg(Predicted=('p', 'mean'), Actual=('noshow', 'mean')); cal.index = [f'G{i + 1}' for i in cal.index]
-        c1.markdown('**Calibration: does 30% mean 30%?**'); c1.bar_chart(cal, color=['#9CA3AF', '#1D4ED8'], stack=False)
+        c1.markdown('**Calibration: does 30% mean 30%?**'); c1.bar_chart(cal, color=[SAGE, NAVY], stack=False)
         thr = te.p.quantile(0.9); te2 = te.assign(flag=te.p >= thr,
                                                   Age=pd.cut(te.age, [0, 17, 64, 200], labels=['Under 18', '18–64', '65+']),
                                                   Distance=pd.cut(te.miles, [-1, 10, 40, 999], labels=['Under 10 mi', '10–40 mi', '40+ mi']))
@@ -318,10 +320,10 @@ def page_model():
         st.caption('Starting estimates come from public evidence: NHS England (890M GP appointments, 2024–2026), Children\'s Hospital Los Angeles '
                    '(10.5K US visits, CC BY 4.0) and Brazil public clinics (110K visits). Full evidence is in the project README.')
 
-pg = st.navigation([st.Page(page_appointments, title='Appointments', icon='📅', default=True),
-                    st.Page(page_offers, title='Daily offer list', icon='🎟️'),
-                    st.Page(page_connections, title='Data connections', icon='🔌'),
-                    st.Page(page_settings, title='Settings', icon='⚙️'),
-                    st.Page(page_results, title='Results', icon='📈'),
-                    st.Page(page_model, title='Model performance', icon='🧠')])
+pg = st.navigation([st.Page(page_appointments, title='Appointments', icon=':material/calendar_month:', default=True),
+                    st.Page(page_offers, title='Daily offer list', icon=':material/volunteer_activism:'),
+                    st.Page(page_connections, title='Data connections', icon=':material/hub:'),
+                    st.Page(page_settings, title='Settings', icon=':material/tune:'),
+                    st.Page(page_results, title='Results', icon=':material/monitoring:'),
+                    st.Page(page_model, title='Model performance', icon=':material/insights:')])
 pg.run()

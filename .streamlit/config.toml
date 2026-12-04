@@ -1,5 +1,46 @@
+# Kept Health brand: Deep Navy #0E2A47, Soft Sage #6F9A80, Vibrant Teal #177B84, Pure Slate #F5F7FA, Outfit type
+[server]
+enableStaticServing = true
+
 [theme]
-primaryColor = "#0F766E"
+base = "light"
+primaryColor = "#177B84"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6F6"
-textColor = "#111827"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#0E2A47"
+linkColor = "#177B84"
+font = "Outfit, sans-serif"
+headingFont = "Outfit, sans-serif"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontWeight = 600
+baseRadius = "10px"
+borderColor = "#E3E8EF"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F5F7FA"
+greenBackgroundColor = "#E6F0EA"
+greenTextColor = "#2F5D45"
+chartCategoricalColors = ["#177B84", "#6F9A80", "#0E2A47", "#A9C3B5", "#8FA3B8"]
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/outfit-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/outfit-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/outfit-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/outfit-latin-700-normal.woff2"
+weight = 700
+
+[theme.sidebar]
+backgroundColor = "#0E2A47"
+secondaryBackgroundColor = "#173A5E"
+textColor = "#FFFFFF"
+primaryColor = "#6F9A80"
+borderColor = "#2A4D72"
