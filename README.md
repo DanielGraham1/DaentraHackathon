@@ -1,5 +1,7 @@
 # Kept Health: no-show prediction and incentives for rural clinics
 
+**Live app:** https://kept-health.streamlit.app · **Loom walkthrough:** https://www.loom.com/share/f8fe6f3cb19548d581dfb0a982bdbfe5
+
 Daentra Hackathon 2026 submission.
 
 Kept Health predicts which appointments are likely to be missed and recommends the cheapest way to recover each visit: a reminder call, a gas card sized to the patient's real trip, or a ride, within each clinic's budget and compliance rules.
