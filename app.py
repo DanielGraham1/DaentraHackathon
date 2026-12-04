@@ -38,7 +38,7 @@ if 'day' not in st.session_state:   # open on the first day with an outside sign
     st.session_state.day = sig.day.iloc[0].date() if len(sig) else days[0]
 
 def synthetic_badge():
-    st.caption(':orange-background[**Synthetic data**] Demo clinic: appointments are generated, town locations are real (approximate).')
+    st.caption(':orange-background[**Synthetic data**] Demo clinic: appointments are generated; patient zip code locations are real (U.S. Census).')
 
 def pct(x): return f'{x * 100:.1f}%'
 def band(p): return 'High' if p >= 0.25 else ('Medium' if p >= 0.12 else 'Low')
@@ -156,7 +156,7 @@ def page_connections():
         ('Gas prices · EIA Rocky Mountain', gstat, f'${price:.2f}/gal, week of {period}' if gstat == 'healthy' else
          ('Add EIA_API_KEY in Streamlit Secrets; using $3.30 placeholder' if gstat == 'missing' else 'EIA unreachable; using $3.30 placeholder'), 'gas'),
         ('Holidays · Colorado calendar', 'healthy', 'Next: ' + '; '.join(f'{n} ({d:%b %d})' for d, n in nxt), None),
-        ('Patient zip code locations', 'stale', 'Approximate town centres; Census ZCTA gazetteer not yet loaded', None),
+        ('Patient zip code locations · Census 2026', 'healthy', f'{geo.ZCTA_COUNT:,} US zip codes (ZCTA internal points); distances are road-adjusted miles', None),
         ('School calendar (manual list)', 'healthy', 'Edit below', 'school'),
         ('Local events (manual list)', 'healthy', 'Edit below', 'events'),
         ('Illness waves · CDC wastewater', 'missing', 'Planned connector', None),
@@ -172,6 +172,8 @@ def page_connections():
                 with st.expander('Upload your own appointment export'):
                     st.write('One row per appointment. Past rows need `noshow` = 0 or 1; leave it blank for upcoming appointments to score them.')
                     st.download_button('Download template', upload.TEMPLATE.to_csv(index=False), 'appointments_template.csv')
+                    czip = st.text_input('Your clinic zip code', '81101', max_chars=5, help='Used to work out each patient\'s miles and gas cost.')
+                    if czip and not geo.zip_point(czip): st.warning('Zip code not found in the Census file.')
                     fu = st.file_uploader('CSV file', type='csv')
                     if fu is not None:
                         df = pd.read_csv(fu); miss = upload.validate(df)
@@ -179,7 +181,7 @@ def page_connections():
                             st.error('Missing columns: ' + ', '.join(miss))
                         else:
                             try:
-                                out, n = upload.score(df, price)
+                                out, n = upload.score(df, price, czip)
                                 st.session_state.upload_status = f'Your file: {n:,} past appointments used for training'
                                 st.success(f'Trained on {n:,} past appointments. Scored {len(out):,} appointments.')
                                 st.dataframe(out[['day', 'patient_id', 'town', 'lead', 'payer', 'p_hat']].rename(columns={'p_hat': 'risk'}).sort_values('risk', ascending=False).head(50), hide_index=True)

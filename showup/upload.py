@@ -12,10 +12,12 @@ def validate(df):
     return missing
 
 def prepare(df, gas_price=3.30, clinic=geo.CLINIC):
-    a = df.copy(); a['day'] = pd.to_datetime(a.day); a['zip'] = a.zip.astype(str).str[:5]
+    """Distances use Census zip code points for any US zip (DECISIONS.md: no home addresses needed)."""
+    a = df.copy(); a['day'] = pd.to_datetime(a.day); a['zip'] = a.zip.astype(str).str.strip().str[:5].str.zfill(5)
     a['noshow'] = pd.to_numeric(a.noshow, errors='coerce')
     def miles(z):
-        return geo.road_miles(*geo.ZIPS[z][1:3], c=clinic) if z in geo.ZIPS else np.nan
+        pt = geo.zip_point(z)
+        return geo.road_miles(*pt, c=clinic) if pt else np.nan
     a['miles'] = a.zip.map(miles); a['miles'] = a.miles.fillna(a.miles.median() if a.miles.notna().any() else 20)
     a['town'] = a.zip.map(lambda z: geo.ZIPS[z][0] if z in geo.ZIPS else z)
     a['trip_cost'] = (2 * a.miles / P.MPG * gas_price).round(2)
@@ -31,8 +33,11 @@ def prepare(df, gas_price=3.30, clinic=geo.CLINIC):
     hist = model.prep(hist); hist['noshow'] = hist.appt_id.map(a.set_index('appt_id').noshow)
     return hist
 
-def score(df, gas_price=3.30):
-    a = prepare(df, gas_price); f = [c for c in model.CORE + model.LOCAL + model.SIG if c in a]
+def score(df, gas_price=3.30, clinic_zip=None):
+    clinic = geo.CLINIC
+    if clinic_zip and geo.zip_point(clinic_zip):
+        lat, lon = geo.zip_point(clinic_zip); clinic = dict(name='Your clinic', zip=str(clinic_zip), lat=lat, lon=lon)
+    a = prepare(df, gas_price, clinic); f = [c for c in model.CORE + model.LOCAL + model.SIG if c in a]
     past, future = a[a.noshow.notna()], a[a.noshow.isna()]
     if len(past) < 500 or past.noshow.nunique() < 2:
         raise ValueError(f'Need at least 500 past appointments with outcomes (found {len(past)}).')
