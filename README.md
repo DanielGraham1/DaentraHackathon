@@ -1,8 +1,8 @@
-# ShowUp: no-show prediction and incentives for rural clinics
+# Kept Health: no-show prediction and incentives for rural clinics
 
 Daentra Hackathon 2026 submission.
 
-ShowUp predicts which appointments are likely to be missed and recommends the cheapest way to recover each visit: a reminder call, a gas card sized to the patient's real trip, or a ride, within each clinic's budget and compliance rules.
+Kept Health predicts which appointments are likely to be missed and recommends the cheapest way to recover each visit: a reminder call, a gas card sized to the patient's real trip, or a ride, within each clinic's budget and compliance rules.
 
 **The idea:** internal records (EMR) tell you *who* is likely to miss. Outside data (holidays, weather, gas prices, local events) tells you *when*. Each clinic starts from a shared base model and keeps only the outside signals its own data supports.
 
